@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Focus</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+
+    /* :focus — when element is selected (clicked/tabbed into) */
+
+    /* 1. input focus */
+    input[type="text"] {
+      padding: 10px; font-size: 16px;
+      border: 2px solid #ccc; border-radius: 6px;
+      outline: none; transition: 0.3s;
+    }
+    input[type="text"]:focus {
+      border-color: #3498db;
+      box-shadow: 0 0 0 4px rgba(52,152,219,0.2);
+    }
+
+    /* 2. textarea focus */
+    textarea {
+      padding: 10px; font-size: 16px; width: 300px;
+      border: 2px solid #ccc; border-radius: 6px;
+      outline: none; transition: 0.3s; resize: vertical;
+    }
+    textarea:focus {
+      border-color: #2ecc71;
+      box-shadow: 0 0 0 4px rgba(46,204,113,0.2);
+    }
+
+    /* 3. button focus (keyboard tab navigation) */
+    button {
+      padding: 10px 24px; font-size: 16px;
+      background: #3498db; color: white;
+      border: none; border-radius: 6px; cursor: pointer;
+      outline: none; transition: 0.2s;
+    }
+    button:focus {
+      outline: 3px solid #e74c3c;
+      outline-offset: 2px;
+    }
+
+    /* 4. focus-within — parent reacts when ANY child is focused */
+    .form-group {
+      padding: 15px; margin: 10px 0; border: 2px solid #eee;
+      border-radius: 8px; transition: 0.3s; width: 300px;
+    }
+    .form-group:focus-within {
+      border-color: #3498db;
+      background: #f0f7ff;
+    }
+    .form-group label { display: block; margin-bottom: 6px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h2>CSS :focus</h2>
+  <p>Click or <kbd>Tab</kbd> into any field ⬇</p>
+
+  <p><input type="text" placeholder="Click or tab here..."></p>
+
+  <p><textarea rows="3" placeholder="Focus me..."></textarea></p>
+
+  <p><button>Tab to me too!</button></p>
+
+  <!-- focus-within: parent highlights when child is focused -->
+  <div class="form-group">
+    <label>:focus-within demo</label>
+    <input type="text" placeholder="Type here..." style="width:100%; box-sizing:border-box;">
+    <p style="font-size:12px; color:#888; margin:6px 0 0;">This whole box highlights because the input inside is focused.</p>
+  </div>
+
+</body>
+</html>
